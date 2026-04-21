@@ -1,0 +1,102 @@
+<div class="page-wrapper">
+  
+  <!-- SUMMARY HEADER -->
+  <div class="project-summary-header" *ngIf="isEditMode">
+    <div class="summary-left">
+      <h1 class="project-display-title">{{ projectForm.get('title')?.value || 'Nouveau Projet' }}</h1>
+      <div class="project-meta">
+        <span class="meta-item"><mat-icon>person</mat-icon> {{ projectForm.get('person_name')?.value }}</span>
+        <span class="meta-item orange"><mat-icon>confirmation_number</mat-icon> {{ projectForm.get('grant_number')?.value }}</span>
+      </div>
+    </div>
+    <button mat-stroked-button class="btn-retour-asm" routerLink="/projects">
+  RETOUR
+</button>
+  </div>
+
+  <h1 class="page-title" *ngIf="!isEditMode">Initialiser un Nouveau Projet</h1>
+
+  <!-- TAB INTERFACE -->
+  <mat-tab-group class="asm-tabs-container">
+    
+    <mat-tab label="Détails & Configuration">
+      <div class="tab-body">
+        <form [formGroup]="projectForm" (ngSubmit)="onSubmit()">
+          
+          <mat-card class="form-section">
+            <h3 class="section-label">IDENTIFICATION DU PROJET</h3>
+            <div class="details-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>Titre</mat-label>
+                <input matInput formControlName="title">
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Bénéficiaire</mat-label>
+                <input matInput formControlName="beneficiary">
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Responsable</mat-label>
+                <input matInput formControlName="person_name">
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Grant Number</mat-label>
+                <input matInput formControlName="grant_number">
+              </mat-form-field>
+            </div>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Période du projet</mat-label>
+              <mat-date-range-input [rangePicker]="picker">
+                <input matStartDate formControlName="start_date" placeholder="Début">
+                <input matEndDate formControlName="end_date" placeholder="Fin">
+              </mat-date-range-input>
+              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-date-range-picker #picker></mat-date-range-picker>
+            </mat-form-field>
+          </mat-card>
+
+          <mat-card class="form-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+              <h3 class="section-label" style="margin: 0;">WORK PACKAGES</h3>
+              <button type="button" mat-stroked-button (click)="addWorkPackage()" style="color: #ef7f1a; border-color: #ef7f1a;">
+                <mat-icon>add</mat-icon> AJOUTER WP
+              </button>
+            </div>
+            
+            <div formArrayName="work_packages">
+              <div *ngFor="let wp of work_packages.controls; let i=index" [formGroupName]="i" class="wp-row">
+                <div class="wp-counter">{{ i + 1 }}</div>
+                <mat-form-field appearance="outline" class="wp-code">
+                  <mat-label>Code</mat-label>
+                  <input matInput formControlName="code">
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="wp-desc">
+                  <mat-label>Description</mat-label>
+                  <input matInput formControlName="description">
+                </mat-form-field> <!-- FIX ÉTAIT ICI -->
+                <button mat-icon-button color="warn" type="button" (click)="removeWorkPackage(i)">
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+              </div>
+            </div>
+          </mat-card>
+
+          <div style="text-align: right; margin-top: 20px;">
+            <button mat-flat-button class="submit-btn" type="submit" [disabled]="projectForm.invalid">
+              <mat-icon>check</mat-icon> 
+              {{ isEditMode ? 'ENREGISTRER LES MODIFICATIONS' : 'CRÉER LE PROJET' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </mat-tab>
+
+    <!-- TAB 2: ENTRIES -->
+    <mat-tab label="Historique des Timesheets" *ngIf="isEditMode">
+      <div class="tab-body">
+         <app-timesheet-list *ngIf="projectId" [projectId]="projectId"></app-timesheet-list>
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+</div>

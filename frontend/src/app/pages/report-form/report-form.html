@@ -1,0 +1,63 @@
+<div class="report-container">
+  
+  <div class="report-header">
+    <mat-icon style="font-size: 40px; height: 40px; width: 40px; color: #ef7f1a;">description</mat-icon>
+    <h1>Centre de Rapports Mensuels</h1>
+    <p style="color: #666;">Générez et exportez les feuilles de temps officielles au format Excel.</p>
+  </div>
+
+  <mat-card>
+    <form [formGroup]="reportForm" (ngSubmit)="onSubmit()">
+      
+      <div class="form-grid">
+        
+        <!-- LEFT: Collaborateur & Projet -->
+        <div class="field-column">
+          <label style="font-size: 11px; font-weight: 800; color: #ef7f1a; letter-spacing: 1px;">PARAMÈTRES UTILISATEUR</label>
+          
+          <mat-form-field appearance="outline" style="width: 100%;">
+            <mat-label>Collaborateur</mat-label>
+            <mat-select formControlName="person_name" required>
+              <mat-option *ngFor="let name of people" [value]="name">{{ name }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" style="width: 100%;">
+            <mat-label>Projet spécifique</mat-label>
+            <mat-select formControlName="project_id">
+              <mat-option *ngFor="let project of projectsForPerson" [value]="project.id">{{ project.title }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <!-- RIGHT: Mois/Année + Warning -->
+        <div class="field-column">
+          <label style="font-size: 11px; font-weight: 800; color: #ef7f1a; letter-spacing: 1px;">PÉRIODE DU RAPPORT</label>
+          
+          <div class="date-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Mois</mat-label>
+              <input matInput type="number" formControlName="month" placeholder="MM">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Année</mat-label>
+              <input matInput type="number" formControlName="year" placeholder="YYYY">
+            </mat-form-field>
+          </div>
+
+          <div class="info-box">
+            <mat-icon style="font-size: 18px; height: 18px; width: 18px;">info</mat-icon>
+            <span>Le rapport inclura toutes les heures validées et signées pour la période sélectionnée.</span>
+          </div>
+        </div>
+
+      </div>
+
+      <button mat-flat-button type="submit" class="btn-generate" [disabled]="reportForm.invalid">
+        <mat-icon>download</mat-icon> GÉNÉRER LE FICHIER EXCEL (.XLSX)
+      </button>
+
+    </form>
+  </mat-card>
+</div>

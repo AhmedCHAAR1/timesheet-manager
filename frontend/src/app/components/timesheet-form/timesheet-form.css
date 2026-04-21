@@ -1,0 +1,15 @@
+/* src/app/components/timesheet-form/timesheet-form.css */
+.full-width {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.time-inputs-row {
+  display: flex;
+  gap: 16px; /* Adds space between the inputs */
+}
+
+/* Ensure the time inputs take up equal space */
+.time-inputs-row > mat-form-field {
+  flex: 1;
+}

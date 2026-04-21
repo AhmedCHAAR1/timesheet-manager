@@ -1,0 +1,50 @@
+<mat-sidenav-container class="sidenav-container">
+  <!-- SIDEBAR -->
+  <mat-sidenav #drawer class="sidenav" fixedInViewport
+      [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+      [mode]="(isHandset$ | async) ? 'over' : 'side'"
+      [opened]="(isHandset$ | async) === false">
+    
+    <!-- LOGO SECTION -->
+    <div class="logo-container">
+      <img src="asm-logo.png" alt="ASM">
+    </div>
+
+    <mat-nav-list>
+      <a mat-list-item routerLink="/projects" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>folder</mat-icon>
+        <span class="nav-text">PROJETS</span>
+      </a>
+
+      <a mat-list-item routerLink="/report" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>assignment</mat-icon>
+        <span class="nav-text">RAPPORTS</span>
+      </a>
+    </mat-nav-list>
+
+    <div class="sidebar-footer">
+      ASM TUNISIE - 2026
+    </div>
+  </mat-sidenav>
+
+  <!-- HEADER & CONTENT -->
+  <mat-sidenav-content>
+    <mat-toolbar class="main-toolbar">
+      <div style="display: flex; align-items: center;">
+        <button type="button" mat-icon-button (click)="drawer.toggle()" *ngIf="isHandset$ | async">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <span class="portal-title">PORTAIL DE GESTION DES TEMPS</span>
+      </div>
+      
+      <!-- One single export button in the header -->
+      <button mat-flat-button class="export-btn" routerLink="/report">
+        <mat-icon>download</mat-icon> EXPORTER
+      </button>
+    </mat-toolbar>
+
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

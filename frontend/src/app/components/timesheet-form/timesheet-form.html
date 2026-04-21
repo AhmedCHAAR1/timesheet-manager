@@ -1,0 +1,49 @@
+<h2 mat-dialog-title style="font-weight: 800; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+  {{ isEditMode ? 'Modifier' : 'Ajouter' }} une entrée
+</h2>
+
+<mat-dialog-content style="padding-top: 20px;">
+  <form [formGroup]="timesheetForm" style="display: flex; flex-direction: column; gap: 10px;">
+
+    <!-- Work Package -->
+    <mat-form-field appearance="outline" style="width: 100%;">
+      <mat-label>Work Package</mat-label>
+      <mat-select formControlName="work_package_id" required>
+        <mat-option *ngFor="let wp of workPackages" [value]="wp.id">
+          <strong>{{ wp.code }}</strong>: {{ wp.description }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Date -->
+    <mat-form-field appearance="outline" style="width: 100%;">
+      <mat-label>Date de travail</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="work_date" required>
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <!-- Hours & Minutes row -->
+    <div style="display: flex; gap: 15px;">
+      <mat-form-field appearance="outline" style="flex: 1;">
+        <mat-label>Heures</mat-label>
+        <input matInput type="number" formControlName="hours" required>
+        <span matSuffix style="padding-right: 8px;">h</span>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" style="flex: 1;">
+        <mat-label>Minutes</mat-label>
+        <input matInput type="number" formControlName="minutes" required>
+        <span matSuffix style="padding-right: 8px;">min</span>
+      </mat-form-field>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" style="padding: 15px; border-top: 1px solid #eee;">
+  <button mat-button (click)="onCancel()" style="color: #666;">Annuler</button>
+  <button mat-flat-button color="primary" (click)="onSave()" [disabled]="timesheetForm.invalid">
+    {{ isEditMode ? 'METTRE À JOUR' : 'ENREGISTRER' }}
+  </button>
+</mat-dialog-actions>

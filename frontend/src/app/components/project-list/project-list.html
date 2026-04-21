@@ -1,0 +1,88 @@
+<div class="dashboard-wrapper">
+  
+  <!-- HEADER: Search and Add Button -->
+  <div class="dashboard-header">
+    <div>
+      <h1 class="main-title">Gestion des Projets</h1>
+      <div class="search-box">
+        <mat-icon>search</mat-icon>
+        <input type="text" [(ngModel)]="searchQuery" placeholder="Rechercher un projet ou un nom...">
+      </div>
+    </div>
+    <button mat-flat-button class="add-btn" routerLink="/projects/new">
+      <mat-icon>add</mat-icon> NOUVEAU PROJET
+    </button>
+  </div>
+
+  <!-- KPI CARDS: Clean and Professional -->
+  <div class="stats-grid">
+    <div class="stat-card orange-border">
+      <div class="stat-content">
+        <span class="stat-label">Total Projets</span>
+        <span class="stat-value">{{projects.length}}</span>
+      </div>
+      <mat-icon class="stat-icon">folder_open</mat-icon>
+    </div>
+
+    <div class="stat-card black-border">
+      <div class="stat-content">
+        <span class="stat-label">Dernière Sync</span>
+        <span class="stat-value small">{{ lastUpdate | date:'HH:mm:ss' }}</span>
+        <span class="status-online">● SYSTÈME CONNECTÉ</span>
+      </div>
+      <mat-icon class="stat-icon">sync</mat-icon>
+    </div>
+  </div>
+
+  <!-- TABLE CARD -->
+  <mat-card class="table-card">
+    <div *ngIf="isLoading" class="loader">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+
+    <table mat-table [dataSource]="filteredProjects" *ngIf="!isLoading">
+      
+      <!-- Project Title -->
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef> NOM DU PROJET </th>
+        <td mat-cell *matCellDef="let p" class="p-title"> {{p.title}} </td>
+      </ng-container>
+
+      <!-- Collaborateur -->
+      <ng-container matColumnDef="person">
+        <th mat-header-cell *matHeaderCellDef> COLLABORATEUR </th>
+        <td mat-cell *matCellDef="let p"> {{p.person_name}} </td>
+      </ng-container>
+
+      <!-- Grant Number (Fixed property name) -->
+      <ng-container matColumnDef="grant">
+        <th mat-header-cell *matHeaderCellDef> GRANT NUMBER </th>
+        <td mat-cell *matCellDef="let p"> 
+          <span class="grant-tag">{{ p.grant_number || 'N/A' }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Actions -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> </th>
+        <td mat-cell *matCellDef="let p" style="text-align: right;">
+          <button mat-icon-button color="primary" [routerLink]="['/projects', p.id, 'edit']" matTooltip="Modifier">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteProject(p.id)" matTooltip="Supprimer">
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="['title', 'person', 'grant', 'actions']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['title', 'person', 'grant', 'actions'];" class="table-row"></tr>
+    </table>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!isLoading && filteredProjects.length === 0">
+      <mat-icon>search_off</mat-icon>
+      <p>Aucun projet trouvé.</p>
+    </div>
+  </mat-card>
+</div>

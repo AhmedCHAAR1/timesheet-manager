@@ -1,0 +1,73 @@
+/* Centered Container */
+.report-container {
+  max-width: 850px; /* Increased to fit everything comfortably */
+  margin: 40px auto;
+}
+
+/* Card Header Section */
+.report-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.report-header h1 {
+  font-weight: 800;
+  font-size: 28px;
+  color: #1a1a1b;
+  margin-bottom: 5px;
+}
+
+/* Main Card */
+mat-card {
+  border-radius: 4px !important;
+  border-top: 6px solid #ef7f1a !important; /* ASM Orange */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+  padding: 40px !important;
+}
+
+/* Internal Layout */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr; /* Two balanced columns */
+  gap: 30px;
+  align-items: start;
+}
+
+.field-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.date-row {
+  display: flex;
+  gap: 15px;
+}
+
+.date-row mat-form-field {
+  flex: 1;
+}
+
+/* The "Warning" box fix */
+.info-box {
+  background: #fff8f1;
+  border: 1px dashed #ef7f1a;
+  border-radius: 4px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  color: #854d0e;
+  font-size: 13px;
+}
+
+/* ASM Orange Button */
+.btn-generate {
+  background-color: #ef7f1a !important;
+  color: white !important;
+  height: 55px;
+  width: 100%;
+  font-weight: 800;
+  margin-top: 30px;
+}
